@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>월별 소재 갤러리 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Malgun Gothic', sans-serif; background: #f4f5f7; color: #1a1a2e; }
+
+  header {
+    background: #1a1a2e;
+    color: white;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+  header .subtitle { font-size: 13px; color: #8a9bb5; margin-top: 3px; }
+
+  .tabs {
+    background: white;
+    border-bottom: 2px solid #e8eaf0;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .tab {
+    padding: 16px 28px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: #8a9bb5;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab:hover { color: #3d5a99; }
+  .tab.active { color: #3d5a99; border-bottom-color: #3d5a99; }
+  .tab .badge {
+    background: #e8edf8;
+    color: #3d5a99;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+  .tab.active .badge { background: #3d5a99; color: white; }
+
+  .content { padding: 32px 40px; max-width: 1600px; margin: 0 auto; }
+
+  .month-section { display: none; }
+  .month-section.active { display: block; }
+
+  .media-block {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 28px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+  .media-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #f0f1f5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .media-title { font-size: 15px; font-weight: 700; color: #1a1a2e; }
+  .media-count {
+    font-size: 12px;
+    color: #8a9bb5;
+    background: #f4f5f7;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .media-type-img .media-header { border-left: 4px solid #4a90d9; }
+  .media-type-video .media-header { border-left: 4px solid #e67e22; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 2px;
+    padding: 16px;
+    background: #f4f5f7;
+  }
+
+  .item {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .item:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+
+  .thumb-wrap {
+    width: 100%;
+    padding-top: 75%;
+    position: relative;
+    background: #f8f9fc;
+    overflow: hidden;
+  }
+  .thumb-wrap img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    padding: 4px;
+  }
+  .thumb-wrap video {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: contain;
+  }
+  .video-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: rgba(230, 126, 34, 0.9);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .item-info {
+    padding: 8px 10px;
+    border-top: 1px solid #f0f1f5;
+  }
+  .item-name {
+    font-size: 11px;
+    color: #444;
+    line-height: 1.4;
+    word-break: break-all;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .item-size {
+    font-size: 10px;
+    color: #aaa;
+    margin-top: 3px;
+  }
+
+  /* Modal */
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999; align-items: center; justify-content: center; }
+  .modal.open { display: flex; }
+  .modal-inner { max-width: 90vw; max-height: 90vh; position: relative; }
+  .modal-inner img, .modal-inner video { max-width: 90vw; max-height: 85vh; object-fit: contain; border-radius: 4px; }
+  .modal-name { color: white; font-size: 13px; text-align: center; margin-top: 12px; opacity: 0.8; }
+  .modal-close {
+    position: fixed; top: 20px; right: 28px;
+    color: white; font-size: 32px; cursor: pointer;
+    opacity: 0.7; line-height: 1;
+  }
+  .modal-close:hover { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>월별 소재 갤러리 2026</h1>
+    <div class="subtitle">잡코리아 퍼포먼스 마케팅 &nbsp;|&nbsp; 1월 ~ 4월</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tab active" onclick="showMonth('m1')">1월 <span class="badge">24</span></div>
+  <div class="tab" onclick="showMonth('m2')">2월 <span class="badge">97</span></div>
+  <div class="tab" onclick="showMonth('m3')">3월 <span class="badge">20</span></div>
+  <div class="tab" onclick="showMonth('m4')">4월 <span class="badge">-</span></div>
+</nav>
+
+<div class="content">
+
+<!-- ========== 1월 ========== -->
+<div id="m1" class="month-section active">
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">트래픽부스팅 (카카오페이 · 캐시프렌즈 · 토스)</span>
+      <span class="media-count">13개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/1주차_카카오페이 혜택배너_경력타겟A_192x192.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">1주차_카카오페이 혜택배너_경력타겟A</div><div class="item-size">192×192</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/1주차_카카오페이 혜택배너_경력타겟B_192x192.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">1주차_카카오페이 혜택배너_경력타겟B</div><div class="item-size">192×192</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/1주차_카카오페이 혜택배너_신입타겟_192x192.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">1주차_카카오페이 혜택배너_신입타겟</div><div class="item-size">192×192</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/2주차_캐시프렌즈 매일참여_오퍼월화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">2주차_캐시프렌즈 매일참여_오퍼월화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/2주차_캐시프렌즈 매일참여_이벤트페이지_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">2주차_캐시프렌즈 매일참여_이벤트페이지</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/4주차_토스 두두찍_LG전자로고_1024x1024.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_토스 두두찍_LG전자로고</div><div class="item-size">1024×1024</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/4주차_토스 두두찍_SK로고_1024x1024.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_토스 두두찍_SK로고</div><div class="item-size">1024×1024</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/4주차_토스 두두찍_네이버로고_1024x1024.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_토스 두두찍_네이버로고</div><div class="item-size">1024×1024</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/4주차_토스 두두찍_무신사로고_1024x1024.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_토스 두두찍_무신사로고</div><div class="item-size">1024×1024</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/4주차_토스 두두찍_삼성로고_1024x1024.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_토스 두두찍_삼성로고</div><div class="item-size">1024×1024</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/4주차_토스 두두찍_카카오로고_1024x1024.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_토스 두두찍_카카오로고</div><div class="item-size">1024×1024</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/4주차_토스 두두찍_토스로고_1024x1024.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_토스 두두찍_토스로고</div><div class="item-size">1024×1024</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/01. 트래픽부스팅 (카카오페이,캐시프렌즈,토스)/4주차_토스 두두찍_현대로고_1024x1024.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_토스 두두찍_현대로고</div><div class="item-size">1024×1024</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">버즈빌 UA특화</span>
+      <span class="media-count">8개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/02. 버즈빌 UA특화/1주차_이직골든타임_인앱이미지_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">1주차_이직골든타임_인앱이미지</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/02. 버즈빌 UA특화/1주차_이직골든타임_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">1주차_이직골든타임_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/02. 버즈빌 UA특화/2주차_이직고민해결_인앱이미지_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">2주차_이직고민해결_인앱이미지</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/02. 버즈빌 UA특화/2주차_이직고민해결_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">2주차_이직고민해결_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/02. 버즈빌 UA특화/3주차_연봉협상고민_인앱이미지_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">3주차_연봉협상고민_인앱이미지</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/02. 버즈빌 UA특화/3주차_연봉협상고민_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">3주차_연봉협상고민_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/02. 버즈빌 UA특화/4주차_채용탐색_인앱이미지_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_채용탐색_인앱이미지</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/02. 버즈빌 UA특화/4주차_채용탐색_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_채용탐색_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">버즈빌 CPE</span>
+      <span class="media-count">1개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/03. 버즈빌 CPE/상시소재_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">상시소재</div><div class="item-size">1200×627</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">쿠키오븐</span>
+      <span class="media-count">2개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/04. 쿠키오븐/쿠키오븐_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">쿠키오븐</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="1월/02. 소재/04. 쿠키오븐/쿠키오븐_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">쿠키오븐</div><div class="item-size">720×780</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /1월 -->
+
+<!-- ========== 2월 ========== -->
+<div id="m2" class="month-section">
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">2월 상시 소재</span>
+      <span class="media-count">3개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/01. 2월 상시/1. 공채준비_1080x1080.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/01. 2월 상시/2. 명절이후_1080x1080.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/01. 2월 상시/3_리부트A_1080x1080.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트A</div><div class="item-size">1080×1080</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">버즈빌 UA특화</span>
+      <span class="media-count">8개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 UA특화/버즈빌 1주차_커리어첵첵_인앱이미지_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">1주차_커리어첵첵_인앱이미지</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 UA특화/버즈빌 1주차_커리어첵첵_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">1주차_커리어첵첵_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 UA특화/버즈빌 2주차_합격을돕는서비스_인앱_720x360_01.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">2주차_합격을돕는서비스_인앱</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 UA특화/버즈빌 2주차_합격을돕는서비스_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">2주차_합격을돕는서비스_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 UA특화/버즈빌 3주차_AI추천_인앱_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">3주차_AI추천_인앱</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 UA특화/버즈빌 3주차_AI추천_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">3주차_AI추천_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 UA특화/버즈빌 4주차_JOB찾기_인앱_1200x627.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_JOB찾기_인앱</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 UA특화/버즈빌 4주차_JOB찾기_잠금화면_1080x2340.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">4주차_JOB찾기_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">버즈빌 CPE</span>
+      <span class="media-count">2개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 CPE/밸런스게임_인앱이미지_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">밸런스게임_인앱이미지</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/02. 버즈빌 CPE/밸런스게임_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">밸런스게임_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">카카오페이</span>
+      <span class="media-count">1개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/04. 카카오페이/카카오페이 혜택배너_192x192.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">카카오페이 혜택배너</div><div class="item-size">192×192</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">캐시프렌즈</span>
+      <span class="media-count">6개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/05. 캐시프렌즈/공채준비_오퍼월_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_오퍼월</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/05. 캐시프렌즈/공채준비_브릿지페이지_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_브릿지페이지</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/05. 캐시프렌즈/명절이후_오퍼월_720x360_f.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_오퍼월</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/05. 캐시프렌즈/명절이후_브릿지페이지_720x780.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_브릿지페이지</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/05. 캐시프렌즈/명절이후_텍스트수정_오퍼월_720x360.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_오퍼월</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/05. 캐시프렌즈/명절이후_텍스트수정_브릿지페이지_720x780.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_브릿지페이지</div><div class="item-size">720×780</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">Meta</span>
+      <span class="media-count">8개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/06. Meta/공채준비_피드_1080x1080.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_피드</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/06. Meta/공채준비_스토리_1080x1920.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_스토리</div><div class="item-size">1080×1920</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/06. Meta/리부트1안_피드_1080x1080.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트1안_피드</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/06. Meta/리부트1안_스토리_1080x1920.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트1안_스토리</div><div class="item-size">1080×1920</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/06. Meta/리부트2안_피드_1080x1080.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트2안_피드</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/06. Meta/리부트2안_스토리_1080x1920.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트2안_스토리</div><div class="item-size">1080×1920</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/06. Meta/밸런스게임_피드_1080x1080.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">밸런스게임_피드</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/06. Meta/밸런스게임_스토리_1080x1920.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">밸런스게임_스토리</div><div class="item-size">1080×1920</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">쿠키오븐 (NBT CPE)</span>
+      <span class="media-count">12개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_공채준비_광고목록화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_공채준비_광고상세화면_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_공채준비_팝업_750x750.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_팝업</div><div class="item-size">750×750</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절공감_광고목록화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절공감_광고상세화면_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절공감_팝업_750x750.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_팝업</div><div class="item-size">750×750</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절이후_광고목록화면_720x360_위치조정.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절이후_광고상세화면_CTA제거_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절이후_텍스트수정_광고목록화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절이후_텍스트수정_광고상세화면_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절이후_텍스트수정_팝업_750x750.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_팝업</div><div class="item-size">750×750</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/1. 쿠키오븐/쿠키오븐_명절이후_팝업_750x750_쿠키추가.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_팝업_쿠키추가</div><div class="item-size">750×750</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">애디슨오퍼월 (NBT CPE)</span>
+      <span class="media-count">13개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_공채준비_광고목록화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_공채준비_광고상세화면_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_공채준비_팝업_750x750.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_팝업</div><div class="item-size">750×750</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절공감_광고목록화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절공감_광고상세화면_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절공감_팝업_750x750.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_팝업</div><div class="item-size">750×750</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절이후_광고목록화면_720x360_코인추가.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_광고목록화면_코인추가</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절이후_광고상세화면_720x780_코인추가.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_광고상세화면_코인추가</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절이후_텍스트수정_광고목록화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절이후_텍스트수정_광고상세화면_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절이후_텍스트수정_팝업_750x750.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_팝업</div><div class="item-size">750×750</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절이후_팝업_750x750_png.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_팝업</div><div class="item-size">750×750</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/07. 애디슨오퍼월&쿠키오븐/2. 애디슨오퍼월/애디슨_명절이후_팝업_750x750_코인추가.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_팝업_코인추가</div><div class="item-size">750×750</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">구글 PMAX</span>
+      <span class="media-count">18개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/공채준비_가로형_1200x628.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_가로형</div><div class="item-size">1200×628</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/공채준비__세로형_960x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_세로형</div><div class="item-size">960×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/공채준비_정방형_1200x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">공채준비_정방형</div><div class="item-size">1200×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절공감_가로형_1200x628.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_가로형</div><div class="item-size">1200×628</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절공감_세로형_960x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_세로형</div><div class="item-size">960×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절공감_정방형_1200x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절공감_정방형</div><div class="item-size">1200×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절이후_가로형_1200x628.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_가로형</div><div class="item-size">1200×628</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절이후_세로형_960x1200.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_세로형</div><div class="item-size">960×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절이후_정방형_1200x1200.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_정방형</div><div class="item-size">1200×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절이후_텍스트수정_가로형_1200x628.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_가로형</div><div class="item-size">1200×628</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절이후_텍스트수정_세로형_960x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_세로형</div><div class="item-size">960×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/명절이후_텍스트수정_정방형_1200x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_정방형</div><div class="item-size">1200×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/리부트1안_가로형_1200x628.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트1안_가로형</div><div class="item-size">1200×628</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/리부트1안_세로형_960x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트1안_세로형</div><div class="item-size">960×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/리부트1안_정방형_1200x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트1안_정방형</div><div class="item-size">1200×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/리부트2안_가로형_1200x628.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트2안_가로형</div><div class="item-size">1200×628</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/리부트2안_세로형_960x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트2안_세로형</div><div class="item-size">960×1200</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/08. 구글 PMAX/리부트2안_정방형_1200x1200.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">리부트2안_정방형</div><div class="item-size">1200×1200</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">카울리</span>
+      <span class="media-count">2개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/09. 카울리/명절이후_전면배너이미지_720x1230.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_전면배너이미지</div><div class="item-size">720×1230</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/09. 카울리/명절이후_포인트클릭전면배너_720x1280.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_포인트클릭전면배너</div><div class="item-size">720×1280</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">핀크럭스</span>
+      <span class="media-count">6개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/10. 핀크럭스/(DT) 잡코리아 명절 공감소재_프리미엄A_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절 공감소재_프리미엄A</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/10. 핀크럭스/(DT) 잡코리아 명절 공감소재_상세_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절 공감소재_상세</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/10. 핀크럭스/(DT) 잡코리아 명절 이후 본격 공채탐색_프리미엄A_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후 공채탐색_프리미엄A</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/10. 핀크럭스/(DT) 잡코리아 명절 이후 본격 공채탐색_상세_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후 공채탐색_상세</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/10. 핀크럭스/명절이후_텍스트수정_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/10. 핀크럭스/명절이후_텍스트수정_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정</div><div class="item-size">720×780</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">네이버 스마트채널</span>
+      <span class="media-count">3개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/1. 스마트채널/상반기공채_750x160_3.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">상반기공채</div><div class="item-size">750×160</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/1. 스마트채널/퇴사각_750x160_3.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">퇴사각</div><div class="item-size">750×160</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/1. 스마트채널/허경환_750x160_3.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">허경환</div><div class="item-size">750×160</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">카카오 비즈보드</span>
+      <span class="media-count">7개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/2. 비즈보드/비즈보드_LS_315x258.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">비즈보드_LS</div><div class="item-size">315×258</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/2. 비즈보드/비즈보드_상반기공채_315x258.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">비즈보드_상반기공채</div><div class="item-size">315×258</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/2. 비즈보드/비즈보드_샘표_315x258.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">비즈보드_샘표</div><div class="item-size">315×258</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/2. 비즈보드/비즈보드_웅진_315x258.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">비즈보드_웅진</div><div class="item-size">315×258</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/2. 비즈보드/비즈보드_테슬라_315x258.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">비즈보드_테슬라</div><div class="item-size">315×258</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/2. 비즈보드/비즈보드_퇴사각_315x258.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">비즈보드_퇴사각</div><div class="item-size">315×258</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="2월/02. 소재/11. 네이버 스마트채널 & 카카오 비즈보드/2. 비즈보드/비즈보드_허경환_315x258.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">비즈보드_허경환</div><div class="item-size">315×258</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-video">
+    <div class="media-header">
+      <span class="media-title">ASA CPP 영상</span>
+      <span class="media-count">3개 (최종)</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="2월/02. 소재/12. ASA CPP 영상/(DT) 잡코리아_2월_ASA CPP 영상_1200x1600.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">ASA CPP 영상_1200x1600</div><div class="item-size">1200×1600</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="2월/02. 소재/12. ASA CPP 영상/잡코리아_B안_ASA CPP_1080x1920.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">B안_ASA CPP_1080x1920</div><div class="item-size">1080×1920</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="2월/02. 소재/12. ASA CPP 영상/잡코리아_B안_ASA CPP_886 x1920.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">B안_ASA CPP_886x1920</div><div class="item-size">886×1920</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-video">
+    <div class="media-header">
+      <span class="media-title">2월 공채 시즌 영상 (레이싱잡코)</span>
+      <span class="media-count">4개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="2월/02. 소재/13. 2월 공채 시즌 영상/(DT) 잡코리아_2월_공채시즌 영상(레이싱잡코)_1080x1080.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">공채시즌_레이싱잡코</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="2월/02. 소재/13. 2월 공채 시즌 영상/(DT) 잡코리아_2월_공채시즌 영상(레이싱잡코)_1080x1350.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">공채시즌_레이싱잡코</div><div class="item-size">1080×1350</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="2월/02. 소재/13. 2월 공채 시즌 영상/(DT) 잡코리아_2월_공채시즌 영상(레이싱잡코)_1080x1920.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">공채시즌_레이싱잡코</div><div class="item-size">1080×1920</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="2월/02. 소재/13. 2월 공채 시즌 영상/(DT) 잡코리아_2월_공채시즌 영상(레이싱잡코)_1920x1080.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">공채시즌_레이싱잡코</div><div class="item-size">1920×1080</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /2월 -->
+
+<!-- ========== 3월 ========== -->
+<div id="m3" class="month-section">
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">티머니GO</span>
+      <span class="media-count">1개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/01. 티머니GO/티머니GO_인트로중앙팝업_840x918.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">티머니GO_인트로중앙팝업</div><div class="item-size">840×918</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">캐시프렌즈</span>
+      <span class="media-count">2개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/02. 캐시프렌즈/명절이후_텍스트수정_오퍼월_720x360.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_오퍼월</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/02. 캐시프렌즈/명절이후_텍스트수정_브릿지페이지_720x780.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_브릿지페이지</div><div class="item-size">720×780</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">버즈빌 CPE</span>
+      <span class="media-count">2개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/03. 버즈빌 CPE/버즈빌_명절이후_텍스트수정_인앱_1200x627.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_인앱</div><div class="item-size">1200×627</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/03. 버즈빌 CPE/버즈빌_명절이후_텍스트수정_잠금화면_1080x2340.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_잠금화면</div><div class="item-size">1080×2340</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">쿠키오븐 (NBT CPE)</span>
+      <span class="media-count">2개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/04. NBT CPE/1. 쿠키오븐/쿠키오븐_명절이후_텍스트수정_광고목록화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/04. NBT CPE/1. 쿠키오븐/쿠키오븐_명절이후_텍스트수정_광고상세화면_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-img">
+    <div class="media-header">
+      <span class="media-title">애디슨오퍼월 (NBT CPE)</span>
+      <span class="media-count">3개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/04. NBT CPE/2. 애디슨오퍼월/애디슨_명절이후_텍스트수정_광고목록화면_720x360.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_광고목록화면</div><div class="item-size">720×360</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/04. NBT CPE/2. 애디슨오퍼월/애디슨_명절이후_텍스트수정_광고상세화면_720x780.jpg" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_광고상세화면</div><div class="item-size">720×780</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap"><img src="3월/02. 소재/04. NBT CPE/2. 애디슨오퍼월/애디슨_명절이후_텍스트수정_팝업_750x750.png" loading="lazy"></div>
+        <div class="item-info"><div class="item-name">명절이후_텍스트수정_팝업</div><div class="item-size">750×750</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-video">
+    <div class="media-header">
+      <span class="media-title">토스 앱설치</span>
+      <span class="media-count">1개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/05. 토스 앱설치/2512_잡코리아_12월영상_1안_AI이력서_1920x1080-1.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">AI이력서_1920x1080</div><div class="item-size">1920×1080</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-video">
+    <div class="media-header">
+      <span class="media-title">토스 이상형월드컵</span>
+      <span class="media-count">1개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/06. 토스 이상형월드컵/(DT) 잡코리아_toss 이상형 월드컵 구동 영상_260324.mov" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">toss 이상형 월드컵 구동 영상</div><div class="item-size">-</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-video">
+    <div class="media-header">
+      <span class="media-title">영상 A안 (라면잡코)</span>
+      <span class="media-count">4개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/07. 영상/01. A안(라면잡코)/(DT) 잡코리아_3월_A안 영상(라면잡코)_1080x1080.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">A안_라면잡코</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/07. 영상/01. A안(라면잡코)/(DT) 잡코리아_3월_A안 영상(라면잡코)_1080x1350.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">A안_라면잡코</div><div class="item-size">1080×1350</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/07. 영상/01. A안(라면잡코)/(DT) 잡코리아_3월_A안 영상(라면잡코)_1080x1920.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">A안_라면잡코</div><div class="item-size">1080×1920</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/07. 영상/01. A안(라면잡코)/(DT) 잡코리아_3월_A안 영상(라면잡코)_1920x1080.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">A안_라면잡코</div><div class="item-size">1920×1080</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="media-block media-type-video">
+    <div class="media-header">
+      <span class="media-title">영상 B안 (밸런스게임)</span>
+      <span class="media-count">4개</span>
+    </div>
+    <div class="grid">
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/07. 영상/02. B안(밸런스게임)/(DT) 잡코리아_3월_B안 영상(밸런스게임)_1080x1080.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">B안_밸런스게임</div><div class="item-size">1080×1080</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/07. 영상/02. B안(밸런스게임)/(DT) 잡코리아_3월_B안 영상(밸런스게임)_1080x1350.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">B안_밸런스게임</div><div class="item-size">1080×1350</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/07. 영상/02. B안(밸런스게임)/(DT) 잡코리아_3월_B안 영상(밸런스게임)_1080x1920.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">B안_밸런스게임</div><div class="item-size">1080×1920</div></div>
+      </div>
+      <div class="item" onclick="openModal(this)">
+        <div class="thumb-wrap">
+          <video src="3월/02. 소재/07. 영상/02. B안(밸런스게임)/(DT) 잡코리아_3월_B안 영상(밸런스게임)_1920x1080.mp4" preload="metadata"></video>
+          <span class="video-badge">VIDEO</span>
+        </div>
+        <div class="item-info"><div class="item-name">B안_밸런스게임</div><div class="item-size">1920×1080</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /3월 -->
+
+<!-- ========== 4월 ========== -->
+<div id="m4" class="month-section">
+  <div style="text-align:center; padding: 80px 0; color: #aaa;">
+    <div style="font-size:48px; margin-bottom:16px;">📂</div>
+    <div style="font-size:16px; font-weight:600;">4월 소재가 아직 없습니다</div>
+    <div style="font-size:13px; margin-top:8px;">소재가 추가되면 이 페이지를 업데이트해 주세요</div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<!-- Modal -->
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <span class="modal-close" onclick="closeModal()">×</span>
+  <div class="modal-inner" id="modalInner"></div>
+</div>
+
+<script>
+function showMonth(id) {
+  document.querySelectorAll('.month-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = {'m1':0,'m2':1,'m3':2,'m4':3}[id];
+  document.querySelectorAll('.tab')[idx].classList.add('active');
+}
+
+function openModal(el) {
+  const img = el.querySelector('img');
+  const video = el.querySelector('video');
+  const name = el.querySelector('.item-name').textContent;
+  const inner = document.getElementById('modalInner');
+  if (img) {
+    inner.innerHTML = `<img src="${img.src}"><div class="modal-name">${name}</div>`;
+  } else if (video) {
+    inner.innerHTML = `<video src="${video.src}" controls autoplay style="max-width:90vw;max-height:85vh;"></video><div class="modal-name">${name}</div>`;
+  }
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal') || e.target.classList.contains('modal-close')) {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('modalInner').innerHTML = '';
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
